@@ -19,24 +19,24 @@ A full-stack API analytics dashboard built with **Django**, **MongoDB (PyMongo)*
 
 ## Features
 
-- 📊 Real-time dashboard — requests over time, status codes, HTTP methods, top endpoints
-- 🌙 Dark / Light theme toggle — smooth CSS variable transition
-- 🗄️ MongoDB document modelling — flexible schema for API log events
-- ⚡ Redis-backed caching on all aggregation endpoints (30s TTL by default), with
+- Real-time dashboard — requests over time, status codes, HTTP methods, top endpoints
+- Dark / Light theme toggle — smooth CSS variable transition
+- MongoDB document modelling — flexible schema for API log events
+- Redis-backed caching on all aggregation endpoints (30s TTL by default), with
   automatic cache invalidation whenever a new event is ingested
-- 📡 **Self-monitoring** — `RequestLoggingMiddleware` logs every real request the
+- **Self-monitoring** — `RequestLoggingMiddleware` logs every real request the
   Django app handles into MongoDB automatically. The dashboard reflects genuine
   traffic, not just seeded fake data.
-- 🧪 **Demo API + traffic simulator** — `/api/demo/<name>/` is a small API surface
+- **Demo API + traffic simulator** — `/api/demo/<name>/` is a small API surface
   with realistic variable latency and occasional 4xx/5xx, purely so there's
   something real to generate load against. `python manage.py simulate_traffic`
   sends real HTTP requests at it so you can watch the dashboard update live.
-- 🔐 **Secured ingest endpoint** — `/api/ingest/` requires an `X-API-Key` header
+- **Secured ingest endpoint** — `/api/ingest/` requires an `X-API-Key` header
   and is rate-limited per IP (60 requests/minute by default).
-- ❤️ **Real health check** — `/api/health/` actually pings MongoDB and the cache
+- **Real health check** — `/api/health/` actually pings MongoDB and the cache
   backend rather than returning a hardcoded 200.
-- 🔄 Auto-refresh every 30 seconds
-- 🐳 Dockerised — one command to run the full stack (Django + MongoDB + Redis)
+- Auto-refresh every 30 seconds
+- Dockerised — one command to run the full stack (Django + MongoDB + Redis)
 
 ---
 
@@ -115,14 +115,14 @@ Visit **http://localhost:8000**
 | Method | URL                          | Description                     | Cached |
 |--------|-------------------------------|----------------------------------|--------|
 | GET    | `/`                           | Dashboard UI                     | —      |
-| GET    | `/api/summary/`               | Totals, avg latency, error rate  | ✅ 30s |
-| GET    | `/api/requests-over-time/`    | Hourly request counts (24h)      | ✅ 30s |
-| GET    | `/api/top-endpoints/`         | Top 8 endpoints by traffic       | ✅ 30s |
-| GET    | `/api/status-distribution/`   | Count per HTTP status code       | ✅ 30s |
-| GET    | `/api/method-distribution/`   | Count per HTTP method            | ✅ 30s |
-| GET    | `/api/recent-logs/`           | Latest 20 log events             | ❌ always fresh |
+| GET    | `/api/summary/`               | Totals, avg latency, error rate  | 30s |
+| GET    | `/api/requests-over-time/`    | Hourly request counts (24h)      | 30s |
+| GET    | `/api/top-endpoints/`         | Top 8 endpoints by traffic       | 30s |
+| GET    | `/api/status-distribution/`   | Count per HTTP status code       | 30s |
+| GET    | `/api/method-distribution/`   | Count per HTTP method            | 30s |
+| GET    | `/api/recent-logs/`           | Latest 20 log events             | always fresh |
 | POST   | `/api/ingest/`                | Ingest a new log event (requires `X-API-Key`, rate-limited) | invalidates cache |
-| GET    | `/api/health/`                | Real health check of Mongo + cache | ❌ |
+| GET    | `/api/health/`                | Real health check of Mongo + cache | NA |
 | GET/POST | `/api/demo/<name>/`         | Demo endpoint for traffic simulation | — |
 
 ### Ingest payload example
@@ -204,5 +204,3 @@ No fixed schema enforced — documents are flexible by design (NoSQL advantage).
   interview, not implied to be real customer usage.
 
 ---
-
-Built by **Aditi Sharma** — [github.com/aditii39](https://github.com/aditii39)
