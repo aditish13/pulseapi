@@ -200,7 +200,6 @@ No fixed schema enforced — documents are flexible by design (NoSQL advantage).
 - No automated tests yet for the aggregation pipelines or middleware.
 - The demo API (`/api/demo/<name>/`) and simulator exist to generate
   realistic traffic for demonstration — they're clearly separate from any
-  real production traffic and are meant to be described as such in an
-  interview, not implied to be real customer usage.
+  real production traffic and are meant to be described, not implied to be real customer usage.
 
 ---
